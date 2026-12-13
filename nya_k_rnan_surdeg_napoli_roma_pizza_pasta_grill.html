@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nya Kärnan Surdeg – Napoli • Roma • Pizza • Pasta • Grill | www.nyakarnan.se</title>
+  <meta name="description" content="Varmt välkommen till Nya Kärnan Surdeg (www.nyakarnan.se) på Törelvägen 1, Östra Ersboda, Umeå. Äkta surdegspizzor, pasta, grill och lunchbuffé." />
+
+  <!-- Google Fonts: Playfair Display & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chianti: '#6E1818',
+            bordeaux: '#4A0E0E',
+            terracotta: '#C85A32',
+            terracottaDark: '#A64420',
+            antiqueGold: '#D4AF37',
+            deepGold: '#B88928',
+            parchment: '#FAF5EE',
+            parchmentDark: '#F2E8DA',
+            parchmentBorder: '#E5D5BE',
+            espresso: '#231712',
+            walnut: '#5C4A42',
+            olive: '#4F6338'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Lora"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF5EE;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(200, 90, 50, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(110, 24, 24, 0.05) 0%, transparent 55%);
+      color: #231712;
+    }
+
+    .roman-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .roman-divider::before,
+    .roman-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    .tricolor-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #4F6338 0%, #4F6338 33.33%, #FAF5EE 33.33%, #FAF5EE 66.66%, #6E1818 66.66%, #6E1818 100%);
+    }
+
+    /* Utfällning av ingredienslista */
+    .dish-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .dish-card.is-open .dish-details {
+      grid-template-rows: 1fr;
+    }
+    .dish-details-inner {
+      overflow: hidden;
+    }
+    .dish-chevron {
+      transition: transform 0.25s ease;
+    }
+    .dish-card.is-open .dish-chevron {
+      transform: rotate(180deg);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Utskriftsstil för 80 mm kökskvitto */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #print-receipt-area,
+      #print-receipt-area * {
+        visibility: visible !important;
+      }
+      #print-receipt-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 80mm !important;
+        padding: 4mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Courier New', monospace !important;
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-serif antialiased selection:bg-chianti selection:text-parchment">
+
+  <!-- Klassisk italiensk trikolor-linje -->
+  <div class="tricolor-bar w-full"></div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-deepGold/30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Ren typografisk logga utan bakgrundsemblem -->
+        <a href="#valkommen" class="group focus:outline-none">
+          <div class="leading-none">
+            <span class="block text-[9px] sm:text-[11px] font-bold tracking-[0.20em] uppercase text-terracotta mb-1">
+              NAPOLI • ROMA • PIZZA • PASTA • GRILL
+            </span>
+            <span class="font-display text-lg sm:text-3xl font-extrabold tracking-wide text-chianti group-hover:text-bordeaux transition-colors">
+              NYA KÄRNAN SURDEG
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop-navigering -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-walnut">
+          <a href="#meny" class="hover:text-chianti transition-colors py-2">Meny</a>
+          <a href="#lunch" class="hover:text-chianti transition-colors py-2">Lunchbuffé</a>
+          <a href="#hitta-hit" class="hover:text-chianti transition-colors py-2">Öppettider & Kontakt</a>
+          <button type="button" id="open-kitchen-nav-btn" class="hover:text-chianti transition-colors py-2 inline-flex items-center gap-1.5">
+            <span>Orderpanel</span>
+            <span id="kitchen-badge-nav" class="hidden px-2 py-0.5 rounded-full bg-terracotta text-parchment text-[10px] font-bold">0</span>
+          </button>
+          <button type="button" id="open-admin-nav-btn" class="hover:text-chianti transition-colors py-2 text-walnut/80">
+            Admin
+          </button>
+        </nav>
+
+        <!-- Knappar till höger: Varukorg, Ring & Mobilmeny -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Varukorgsknapp i header -->
+          <button type="button"
+                  id="header-cart-btn"
+                  class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-antiqueGold hover:bg-deepGold text-espresso text-xs sm:text-sm font-bold shadow-xs transition-all">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span id="header-cart-count">0</span>
+            <span class="hidden sm:inline">• <span id="header-cart-total">0 kr</span></span>
+          </button>
+
+          <a href="tel:090180534"
+             class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-chianti hover:bg-bordeaux text-parchment border border-antiqueGold/50 text-xs sm:text-sm font-semibold shadow-xs transition-all">
+            <svg class="w-4 h-4 text-antiqueGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span>090 - 18 05 34</span>
+          </a>
+
+          <!-- Hamburgarmeny för mobil -->
+          <button id="mobile-menu-btn"
+                  type="button"
+                  aria-label="Öppna meny"
+                  class="lg:hidden p-2.5 rounded-xl border border-deepGold/40 text-chianti hover:bg-parchmentDark transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Utfällbar mobilnavigering -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-deepGold/25">
+        <div class="flex flex-col space-y-1 text-sm font-semibold text-walnut">
+          <a href="#meny" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchmentDark hover:text-chianti">Meny</a>
+          <a href="#lunch" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchmentDark hover:text-chianti">Lunchbuffé</a>
+          <a href="#hitta-hit" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchmentDark hover:text-chianti">Öppettider & Kontakt</a>
+          <a href="tel:090180534" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-parchmentDark text-chianti">Ring: 090 - 18 05 34</a>
+          <div class="pt-2 mt-1 border-t border-deepGold/20 flex gap-2">
+            <button type="button" id="open-kitchen-mobile-btn" class="flex-1 px-3 py-2.5 rounded-xl bg-parchmentDark text-chianti font-bold text-xs">
+              Orderpanel (Kök)
+            </button>
+            <button type="button" id="open-admin-mobile-btn" class="flex-1 px-3 py-2.5 rounded-xl bg-chianti text-parchment font-bold text-xs">
+              Admin (Ändra meny)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO-SEKTION (VARM ROMA-DESIGN UTAN BILDER ELLER EMBLEM) -->
+    <section id="valkommen" class="relative overflow-hidden bg-gradient-to-b from-chianti via-chianti to-bordeaux text-parchment py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-antiqueGold/60">
+      <div class="max-w-4xl mx-auto relative">
+        <div class="relative py-8 px-5 sm:px-12 rounded-3xl border border-antiqueGold/25 bg-bordeaux/25">
+          <span class="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-antiqueGold/75 rounded-tl-md"></span>
+          <span class="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-antiqueGold/75 rounded-tr-md"></span>
+          <span class="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-antiqueGold/75 rounded-bl-md"></span>
+          <span class="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-antiqueGold/75 rounded-br-md"></span>
+
+          <div class="text-center">
+            <span class="inline-block text-[11px] font-bold tracking-[0.24em] uppercase text-antiqueGold/90 mb-2">
+              www.nyakarnan.se
+            </span>
+            <h1 class="font-display text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-wide text-parchment drop-shadow-xs">
+              NYA KÄRNAN SURDEG
+            </h1>
+
+            <p class="text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-antiqueGold mt-4">
+              NAPOLI • ROMA • PIZZA • PASTA • GRILL
+            </p>
+
+            <div class="roman-divider my-5">
+              <span class="font-serif italic text-lg sm:text-xl text-antiqueGold">
+                Trattoria & Surdegspizzeria
+              </span>
+            </div>
+
+            <p class="max-w-2xl mx-auto font-serif text-base sm:text-xl text-parchment/95 leading-relaxed mb-8">
+              Varmt välkommen till Nya Kärnan Surdeg – en smak av Rom i hjärtat av Östra Ersboda. Klicka på valfri rätt i menyn nedan för att se alla ingredienser och pris, eller beställ direkt online för smidig avhämtning.
+            </p>
+
+            <!-- Snabbinfo-brickor -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-8 text-left">
+              <a href="https://maps.google.com/?q=Törelvägen+1,+Östra+Ersboda,+Umeå"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="flex items-center gap-3 p-3.5 rounded-2xl bg-bordeaux/70 hover:bg-bordeaux border border-antiqueGold/35 transition-colors">
+                <div class="w-9 h-9 rounded-xl bg-antiqueGold/15 border border-antiqueGold/40 flex items-center justify-center text-antiqueGold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] uppercase tracking-wider text-antiqueGold font-bold">Adress</span>
+                  <span class="block text-xs sm:text-sm font-semibold text-parchment truncate">Törelvägen 1, Östra Ersboda</span>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-bordeaux/70 border border-antiqueGold/35">
+                <div class="w-9 h-9 rounded-xl bg-antiqueGold/15 border border-antiqueGold/40 flex items-center justify-center text-antiqueGold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] uppercase tracking-wider text-antiqueGold font-bold">Öppet idag</span>
+                  <span id="today-hours-text" class="block text-xs sm:text-sm font-semibold text-parchment truncate">11:00 – 21:00</span>
+                </div>
+              </div>
+
+              <a href="tel:090180534"
+                 class="flex items-center gap-3 p-3.5 rounded-2xl bg-bordeaux/70 hover:bg-bordeaux border border-antiqueGold/35 transition-colors">
+                <div class="w-9 h-9 rounded-xl bg-antiqueGold/15 border border-antiqueGold/40 flex items-center justify-center text-antiqueGold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] uppercase tracking-wider text-antiqueGold font-bold">Beställ på telefon</span>
+                  <span class="block text-xs sm:text-sm font-semibold text-parchment truncate">090 - 18 05 34</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Primära CTA-knappar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a href="#meny"
+                 class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-antiqueGold hover:bg-deepGold text-espresso font-bold text-sm tracking-wide shadow-md transition-all">
+                Utforska Menyn & Beställ
+              </a>
+              <a id="external-order-hero-btn"
+                 href="#"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="hidden w-full sm:w-auto px-7 py-3.5 rounded-full bg-olive hover:opacity-95 text-parchment border border-antiqueGold/60 font-bold text-sm tracking-wide shadow-md transition-all">
+                Beställ via Kassalänk ↗
+              </a>
+              <a href="tel:090180534"
+                 class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-transparent hover:bg-parchment/10 text-parchment border border-antiqueGold/60 font-bold text-sm tracking-wide transition-all">
+                Ring & Beställ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTIV MENY-SEKTION -->
+    <section id="meny" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+
+      <!-- Sektionsrubrik -->
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold tracking-[0.28em] uppercase text-terracotta">
+          La Carta • Nya Kärnan Surdeg
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-chianti mt-1">
+          Vår Meny
+        </h2>
+        <p class="font-serif italic text-base sm:text-lg text-walnut mt-2">
+          Tryck på valfri rätt för att se ingredienser och kostmärkning, eller klicka på <strong class="not-italic text-chianti">+ Lägg till</strong> för att beställa online för avhämtning.
+        </p>
+      </div>
+
+      <!-- Sökfält & "Visa alla ingredienser"-reglage -->
+      <div class="bg-parchmentDark/80 border border-deepGold/30 rounded-2xl p-4 sm:p-5 mb-6 shadow-xs">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-walnut absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="menu-search"
+                   type="text"
+                   placeholder="Sök på rätt eller ingrediens (t.ex. buffelmozzarella, nduja, oxfilé, oumph)..."
+                   class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-parchment border border-deepGold/40 text-sm text-espresso placeholder:text-walnut/65 focus:outline-none focus:border-chianti focus:ring-1 focus:ring-chianti" />
+            <button id="clear-search-btn"
+                    type="button"
+                    aria-label="Rensa sökning"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-walnut hover:text-chianti">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="toggle-all-btn"
+                    type="button"
+                    class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-parchment hover:bg-parchmentBorder/60 text-chianti border border-deepGold/45 text-xs sm:text-sm font-bold transition-colors">
+              <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+              </svg>
+              <span id="toggle-all-label">Visa alla ingredienser</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kategori-flikar -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-deepGold/20"></div>
+      </div>
+
+      <!-- Resultaträknare -->
+      <div class="flex items-center justify-between text-xs text-walnut mb-4 px-1">
+        <span id="results-count" class="font-bold">Visar 43 rätter</span>
+        <span class="italic text-walnut/80">Klicka på en rätt för ingredienser</span>
+      </div>
+
+      <!-- Menycontainer -->
+      <div id="menu-container" class="space-y-10"></div>
+
+      <!-- Tomt sökresultat -->
+      <div id="empty-state" class="hidden text-center py-14 px-4 rounded-2xl bg-parchmentDark/60 border border-deepGold/30">
+        <p class="font-display text-xl font-bold text-chianti mb-1">Inga rätter matchade din sökning</p>
+        <p class="text-sm text-walnut mb-4">Prova att söka på en annan ingrediens eller visa hela menyn igen.</p>
+        <button id="reset-filters-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-full bg-chianti text-parchment text-xs font-bold hover:bg-bordeaux transition-colors">
+          Återställ filter
+        </button>
+      </div>
+    </section>
+
+    <!-- LUNCHBUFFÉ-SEKTION -->
+    <section id="lunch" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-chianti via-chianti to-bordeaux text-parchment p-7 sm:p-12 border-2 border-antiqueGold/60 shadow-lg relative overflow-hidden">
+        <span class="pointer-events-none absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-antiqueGold/70 rounded-tl-md"></span>
+        <span class="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-antiqueGold/70 rounded-tr-md"></span>
+        <span class="pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-antiqueGold/70 rounded-bl-md"></span>
+        <span class="pointer-events-none absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-antiqueGold/70 rounded-br-md"></span>
+
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-antiqueGold/20 border border-antiqueGold/50 text-antiqueGold text-xs font-bold tracking-[0.22em] uppercase mb-3">
+            Vardagslunch i Roma-stil
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-parchment">
+            Lunchbuffé
+          </h2>
+          <p class="font-serif italic text-lg sm:text-xl text-antiqueGold mt-2">
+            Måndag–fredag kl. 11:00–14:00
+          </p>
+
+          <div class="my-6 py-5 px-6 rounded-2xl bg-bordeaux/75 border border-antiqueGold/45 inline-block w-full sm:w-auto">
+            <span class="block text-xs uppercase tracking-widest text-parchment/80 mb-1">Lunchbuffé</span>
+            <span class="font-display text-4xl sm:text-5xl font-extrabold text-antiqueGold">150 kr</span>
+            <span class="block text-sm font-bold text-parchment mt-1">inkl. dryck, salladsbuffé, nybakat bröd & kaffe</span>
+          </div>
+
+          <p class="text-sm sm:text-base text-parchment/90 leading-relaxed max-w-xl mx-auto">
+            Välkommen in på en generös lunch hos Nya Kärnan Surdeg på Östra Ersboda. Serveras måndag–fredag mellan kl. 11:00 och 14:00 – dryck, salladsbuffé, nybakat bröd och kaffe ingår alltid i lunchpriset.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖPPETTIDER & KONTAKT-SEKTION -->
+    <section id="hitta-hit" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-deepGold/30 bg-parchmentDark/45">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold tracking-[0.28em] uppercase text-terracotta">Benvenuti</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-chianti mt-1">
+            Öppettider & Kontakt
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Öppettider -->
+          <div class="rounded-2xl bg-parchment border border-deepGold/35 p-6 sm:p-8 shadow-xs">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-chianti text-antiqueGold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-chianti">Öppettider</h3>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base">
+              <div class="flex items-center justify-between py-3 border-b border-deepGold/25">
+                <span class="font-bold text-espresso">Måndag – Fredag</span>
+                <span class="font-display font-bold text-chianti text-lg">11:00 – 21:00</span>
+              </div>
+              <div class="flex items-center justify-between py-3 border-b border-deepGold/25">
+                <span class="font-bold text-espresso">Lördag – Söndag</span>
+                <span class="font-display font-bold text-chianti text-lg">12:00 – 21:00</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-xs sm:text-sm text-terracotta font-bold">
+                <span>Lunchbuffé (Måndag – Fredag)</span>
+                <span>11:00 – 14:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adress & Telefon -->
+          <div class="rounded-2xl bg-parchment border border-deepGold/35 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-chianti text-antiqueGold flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-chianti">Adress & Telefon</h3>
+              </div>
+
+              <div class="space-y-4 text-sm sm:text-base">
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-walnut font-bold">Restaurang & Domän</span>
+                  <p class="font-display font-bold text-espresso text-lg sm:text-xl">NYA KÄRNAN SURDEG</p>
+                  <p class="text-xs text-terracotta font-semibold">www.nyakarnan.se</p>
+                </div>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-walnut font-bold">Adress</span>
+                  <p class="font-bold text-espresso">Törelvägen 1, Östra Ersboda, Umeå</p>
+                </div>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-walnut font-bold">Telefonbeställning</span>
+                  <a href="tel:090180534" class="inline-block font-display text-2xl font-bold text-chianti hover:text-terracotta transition-colors mt-0.5">
+                    090 - 18 05 34
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-deepGold/25 flex flex-col sm:flex-row gap-3">
+              <a href="tel:090180534"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-chianti hover:bg-bordeaux text-parchment text-xs sm:text-sm font-bold transition-colors">
+                Ring 090 - 18 05 34
+              </a>
+              <a href="https://maps.google.com/?q=Törelvägen+1,+Östra+Ersboda,+Umeå"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-parchmentDark hover:bg-parchmentBorder/70 text-chianti border border-deepGold/45 text-xs sm:text-sm font-bold transition-colors">
+                Öppna i Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLYTANDE VARUKORGSKNAPP LÄNGST NED -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-40">
+    <button type="button"
+            id="floating-cart-btn"
+            class="w-full sm:w-auto flex items-center justify-between gap-5 px-5 py-3.5 rounded-2xl bg-chianti hover:bg-bordeaux text-parchment border-2 border-antiqueGold shadow-xl transition-all">
+      <div class="flex items-center gap-3">
+        <span id="floating-cart-badge" class="w-7 h-7 rounded-full bg-antiqueGold text-espresso font-extrabold text-xs flex items-center justify-center">0</span>
+        <span class="font-bold text-sm">Visa Varukorg & Betala</span>
+      </div>
+      <span id="floating-cart-total" class="font-display font-extrabold text-lg text-antiqueGold">0 kr</span>
+    </button>
+  </div>
+
+  <!-- SIDFOT -->
+  <footer class="bg-bordeaux text-parchment/85 border-t-2 border-antiqueGold/50 py-10 px-4 sm:px-6 lg:px-8 pb-24 sm:pb-12">
+    <div class="max-w-5xl mx-auto text-center space-y-3">
+      <p class="font-display text-2xl sm:text-3xl font-bold text-parchment tracking-wider">
+        NYA KÄRNAN SURDEG
+      </p>
+      <p class="text-xs tracking-[0.26em] uppercase text-antiqueGold font-bold">
+        NAPOLI • ROMA • PIZZA • PASTA • GRILL
+      </p>
+      <p class="text-xs sm:text-sm text-parchment/75">
+        Törelvägen 1, Östra Ersboda, Umeå • Tel: <a href="tel:090180534" class="underline hover:text-antiqueGold">090 - 18 05 34</a> • <span class="text-antiqueGold">www.nyakarnan.se</span>
+      </p>
+      <div class="flex items-center justify-center gap-4 pt-2 text-xs text-parchment/70">
+        <button type="button" id="footer-kitchen-btn" class="underline hover:text-antiqueGold">Restaurangens Orderpanel</button>
+        <span>•</span>
+        <button type="button" id="footer-admin-btn" class="underline hover:text-antiqueGold">Admin (Ändra meny från mobilen)</button>
+      </div>
+      <div class="tricolor-bar max-w-xs mx-auto rounded-full my-4"></div>
+      <p class="text-xs text-parchment/55">
+        © <span id="current-year"></span> NYA KÄRNAN SURDEG (www.nyakarnan.se). Alla priser i SEK.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: VARUKORG, KASSA & KVITTO                                     -->
+  <!-- ===================================================================== -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-espresso/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-xl max-h-[92vh] bg-parchment rounded-t-3xl sm:rounded-3xl border-2 border-antiqueGold/60 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="px-5 py-4 bg-chianti text-parchment flex items-center justify-between border-b border-antiqueGold/40">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-antiqueGold font-bold block">Avhämtning • Törelvägen 1</span>
+          <h3 id="cart-modal-title" class="font-display text-xl sm:text-2xl font-bold">Din Beställning</h3>
+        </div>
+        <button type="button" id="close-cart-modal" class="p-2 rounded-xl bg-bordeaux/70 hover:bg-bordeaux text-parchment">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Innehåll -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- Steg 1: Varukorg & Kassa -->
+        <div id="checkout-step-form" class="space-y-5">
+          <!-- Valda varor -->
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-terracotta mb-2">Valda rätter</h4>
+            <div id="cart-items-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Extern kassalänk om ägaren ställt in en sådan -->
+          <div id="external-checkout-banner" class="hidden p-4 rounded-2xl bg-olive/15 border border-olive/40">
+            <p class="text-xs sm:text-sm font-bold text-espresso mb-2">
+              Restaurangen tar emot onlinebetalningar via sitt kassasystem:
+            </p>
+            <a id="external-checkout-link"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center w-full px-4 py-3 rounded-xl bg-olive text-parchment font-bold text-sm shadow-xs hover:opacity-95 transition-opacity">
+              Gå till restaurangens kassa & betala ↗
+            </a>
+          </div>
+
+          <!-- Avhämtning & Kunduppgifter -->
+          <div id="built-in-checkout-fields" class="space-y-4 pt-3 border-t border-deepGold/30">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Ditt namn *</label>
+                <input id="cust-name" type="text" placeholder="För- och efternamn"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-sm focus:outline-none focus:border-chianti" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Mobilnummer *</label>
+                <input id="cust-phone" type="tel" placeholder="070 - 123 45 67"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-sm focus:outline-none focus:border-chianti" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Önskad tid för avhämtning</label>
+              <select id="pickup-time" class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-sm focus:outline-none focus:border-chianti">
+                <option value="Så snart som möjligt (ca 15–20 min)">Så snart som möjligt (ca 15–20 min)</option>
+                <option value="Om 30 minuter">Om 30 minuter</option>
+                <option value="Om 45 minuter">Om 45 minuter</option>
+                <option value="Om 1 timme">Om 1 timme</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Allergier eller önskemål (valfritt)</label>
+              <input id="cust-notes" type="text" placeholder="T.ex. extra vitlökssås, utan lök, glutenfri botten..."
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-sm focus:outline-none focus:border-chianti" />
+            </div>
+
+            <!-- Betalningssätt -->
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-2">Välj betalningssätt</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-pay="Swish" class="pay-method-btn px-3 py-2.5 rounded-xl border-2 border-chianti bg-chianti/10 text-chianti font-bold text-xs sm:text-sm">
+                  Swish
+                </button>
+                <button type="button" data-pay="Kort" class="pay-method-btn px-3 py-2.5 rounded-xl border border-deepGold/40 bg-parchmentDark/50 text-walnut font-bold text-xs sm:text-sm">
+                  Kort
+                </button>
+                <button type="button" data-pay="Klarna" class="pay-method-btn px-3 py-2.5 rounded-xl border border-deepGold/40 bg-parchmentDark/50 text-walnut font-bold text-xs sm:text-sm">
+                  Klarna
+                </button>
+              </div>
+            </div>
+
+            <p id="checkout-error" class="hidden text-xs font-bold text-terracottaDark bg-terracotta/15 p-3 rounded-xl"></p>
+          </div>
+        </div>
+
+        <!-- Steg 2: Kvittovy efter genomförd beställning -->
+        <div id="checkout-step-receipt" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-olive/15 border-2 border-olive text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-olive text-parchment text-xs font-bold uppercase tracking-wider mb-2">
+              Beställning Mottagen & Betald
+            </span>
+            <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-espresso">
+              Order <span id="receipt-order-id" class="text-chianti">#NKS-101</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-walnut mt-1">
+              Tack! Din beställning har skickats direkt till köket på Nya Kärnan Surdeg.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-parchmentDark/70 border border-deepGold/40 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <span class="text-walnut">Avhämtning:</span>
+              <span id="receipt-pickup" class="font-bold text-espresso"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-walnut">Kund:</span>
+              <span id="receipt-customer" class="font-bold text-espresso"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-walnut">Betalsätt:</span>
+              <span id="receipt-payment" class="font-bold text-olive"></span>
+            </div>
+            <div id="receipt-items-summary" class="pt-2 mt-2 border-t border-deepGold/30 space-y-1"></div>
+            <div class="pt-2 mt-2 border-t border-deepGold/40 flex justify-between font-display text-lg font-extrabold text-chianti">
+              <span>Totalt betalt:</span>
+              <span id="receipt-total"></span>
+            </div>
+          </div>
+
+          <button type="button" id="new-order-btn"
+                  class="w-full py-3 rounded-xl bg-chianti hover:bg-bordeaux text-parchment font-bold text-sm transition-colors">
+            Stäng & Tillbaka till menyn
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer i varukorgen -->
+      <div id="cart-modal-footer" class="p-4 sm:p-5 bg-parchmentDark border-t border-deepGold/35">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-bold text-walnut">Att betala:</span>
+          <span id="modal-cart-total" class="font-display text-2xl font-extrabold text-chianti">0 kr</span>
+        </div>
+        <button type="button" id="place-order-btn"
+                class="w-full py-3.5 rounded-2xl bg-chianti hover:bg-bordeaux text-parchment border border-antiqueGold/60 font-bold text-sm sm:text-base shadow-md transition-all">
+          Betala & Skicka Beställning
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: RESTAURANGENS ORDERPANEL (KÖKSVY + 80 MM KVITTOUTSKRIFT)     -->
+  <!-- ===================================================================== -->
+  <div id="kitchen-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-3xl max-h-[92vh] bg-parchment rounded-3xl border-2 border-antiqueGold shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-bordeaux text-parchment flex items-center justify-between border-b border-antiqueGold/40">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-antiqueGold font-bold block">Nya Kärnan Surdeg • Kök & Kassa</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold">Inkommande Onlinebeställningar</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="test-sound-btn" class="px-3 py-1.5 rounded-xl bg-antiqueGold text-espresso text-xs font-bold hover:bg-deepGold">
+            Testa ljudsignal
+          </button>
+          <button type="button" id="close-kitchen-modal" class="p-2 rounded-xl bg-chianti hover:bg-bordeaux text-parchment">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="kitchen-orders-list" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Dold utskriftsbehållare för 80 mm termoskrivare -->
+  <div id="print-receipt-area" class="hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: MOBILANPASSAD ADMINISTRATORSPANEL (PIN-SKYDDAD)              -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-2xl max-h-[94vh] bg-parchment rounded-t-3xl sm:rounded-3xl border-2 border-antiqueGold shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-chianti text-parchment flex items-center justify-between border-b border-antiqueGold/40">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-antiqueGold font-bold block">Ägarläge • www.nyakarnan.se</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold">Administrera Meny & Inställningar</h3>
+        </div>
+        <button type="button" id="close-admin-modal" class="p-2 rounded-xl bg-bordeaux/70 hover:bg-bordeaux text-parchment">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+        <!-- PIN-inloggning -->
+        <div id="admin-login-view" class="max-w-sm mx-auto py-6 text-center space-y-4">
+          <p class="font-display text-xl font-bold text-chianti">Logga in med PIN-kod</p>
+          <p class="text-xs text-walnut">
+            Standard PIN-kod är <strong class="text-chianti">1234</strong> (du kan byta till din egen PIN-kod direkt när du loggat in).
+          </p>
+          <input id="admin-pin-input"
+                 type="password"
+                 inputmode="numeric"
+                 maxlength="8"
+                 placeholder="Ange PIN-kod (1234)"
+                 class="w-full text-center text-xl tracking-widest font-bold px-4 py-3 rounded-xl bg-parchmentDark border border-deepGold/50 focus:outline-none focus:border-chianti" />
+          <p id="admin-pin-error" class="hidden text-xs font-bold text-terracottaDark">Fel PIN-kod, försök igen.</p>
+          <button type="button" id="admin-login-submit"
+                  class="w-full py-3 rounded-xl bg-chianti hover:bg-bordeaux text-parchment font-bold text-sm">
+            Lås upp Adminpanel
+          </button>
+        </div>
+
+        <!-- Inloggad Adminpanel -->
+        <div id="admin-dashboard-view" class="hidden space-y-6">
+          <!-- Snabbåtgärder: Exportera HTML & Återställ -->
+          <div class="p-4 rounded-2xl bg-parchmentDark border border-deepGold/40 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display text-lg font-bold text-chianti">Spara ändringar permanent</h4>
+                <p class="text-xs text-walnut">Alla ändringar sparas direkt i mobilen. Ladda ner uppdaterad <code class="font-mono">index.html</code> för att lägga upp på ert webbhotell.</p>
+              </div>
+              <button type="button" id="export-html-btn"
+                      class="shrink-0 px-4 py-2.5 rounded-xl bg-olive text-parchment text-xs font-bold shadow-xs hover:opacity-95">
+                Ladda ner uppdaterad index.html
+              </button>
+            </div>
+            <p id="admin-toast" class="hidden text-xs font-bold text-olive bg-olive/15 px-3 py-2 rounded-lg"></p>
+          </div>
+
+          <!-- Inställningar: Extern beställningslänk & Byt PIN -->
+          <div class="p-4 rounded-2xl bg-parchment border border-deepGold/35 space-y-4">
+            <h4 class="font-display text-lg font-bold text-chianti">Kassalänk & Säkerhet</h4>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Extern onlinebeställningslänk (URL, valfritt)</label>
+              <input id="admin-external-url" type="url" placeholder="https://..."
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-xs sm:text-sm" />
+              <p class="text-[11px] text-walnut mt-1">Lämna tomt för att använda hemsidans inbyggda varukorg och kassa.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Ny PIN-kod för Admin</label>
+                <input id="admin-new-pin" type="text" inputmode="numeric" placeholder="T.ex. 4589"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-sm" />
+              </div>
+              <button type="button" id="save-admin-settings-btn"
+                      class="px-4 py-2.5 rounded-xl bg-chianti hover:bg-bordeaux text-parchment text-xs sm:text-sm font-bold">
+                Spara inställningar
+              </button>
+            </div>
+          </div>
+
+          <!-- Lägg till ny maträtt -->
+          <div class="p-4 rounded-2xl bg-parchment border border-deepGold/35 space-y-3">
+            <h4 class="font-display text-lg font-bold text-chianti">+ Lägg till ny maträtt</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select id="new-dish-cat" class="px-3 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-xs sm:text-sm font-bold">
+                <option value="pizza">Pizza</option>
+                <option value="veganpizzor">Veganpizzor</option>
+                <option value="pasta">Pasta</option>
+                <option value="ovriga-ratter">Övriga Rätter & Grill</option>
+                <option value="barnmeny-dryck">Barnmeny & Dryck</option>
+              </select>
+              <input id="new-dish-name" type="text" placeholder="Rättens namn"
+                     class="px-3 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-xs sm:text-sm" />
+              <input id="new-dish-price" type="number" placeholder="Pris (kr)"
+                     class="px-3 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-xs sm:text-sm" />
+            </div>
+            <input id="new-dish-ingredients" type="text" placeholder="Ingredienser (separera med kommatecken)"
+                   class="w-full px-3 py-2.5 rounded-xl bg-parchmentDark/60 border border-deepGold/40 text-xs sm:text-sm" />
+            <button type="button" id="add-new-dish-btn"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-antiqueGold hover:bg-deepGold text-espresso text-xs sm:text-sm font-bold">
+              Lägg till i menyn
+            </button>
+          </div>
+
+          <!-- Redigera befintliga rätter -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h4 class="font-display text-lg font-bold text-chianti">Redigera priser & rätter</h4>
+              <input id="admin-dish-filter" type="text" placeholder="Filtrera rätt i admin..."
+                     class="px-3 py-1.5 rounded-xl bg-parchmentDark border border-deepGold/40 text-xs" />
+            </div>
+            <div id="admin-dishes-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Återställ originalmeny -->
+          <div class="pt-4 border-t border-deepGold/30 flex justify-between items-center">
+            <span class="text-xs text-walnut">Vill du återställa till originalmenyn?</span>
+            <button type="button" id="reset-default-menu-btn"
+                    class="px-3.5 py-2 rounded-xl border border-terracotta text-terracottaDark text-xs font-bold hover:bg-terracotta/10">
+              Återställ originalmeny
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: EXAKT ORIGINALMENY (43 RÄTTER), VARUKORG, KÖK & ADMIN     -->
+  <!-- ===================================================================== -->
+  <script id="app-script">
+    // Exakt originalmeny enligt bilden (43 rätter: 26 Pizza + 2 Veganpizzor + 5 Pasta + 7 Övriga Rätter & Grill + 3 Barnmeny & Dryck)
+    const DEFAULT_MENU_CATEGORIES = [
+      {
+        id: 'pizza',
+        title: 'Pizza',
+        subtitle: 'Nybakade surdegspizzor med utvalda italienska och norrländska råvaror.',
+        items: [
+          { name: 'Margherita', price: 135, ingredients: ['Buffelmozzarella', 'Basilika'], base: 'Surdeg • Buffelmozzarella', dietary: ['Vegetarisk'] },
+          { name: 'Vesuvio', price: 139, ingredients: ['Mozzarella', 'Prosciutto cotto'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Ananas', price: 142, ingredients: ['Mozzarella', 'Prosciutto cotto', 'Ananas'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Capricciosa', price: 142, ingredients: ['Mozzarella', 'Champinjoner', 'Prosciutto cotto'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Bussola', price: 142, ingredients: ['Mozzarella', 'Prosciutto cotto', 'Toppad med handskalade räkor'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Quattro Stagioni', price: 199, ingredients: ['Mozzarella', 'Champinjoner', 'Kalamataoliver', 'Toppad med citron', 'Handskalade räkor', 'Kronärtskocka', 'Parmaskinka'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Chèvre', price: 149, ingredients: ['Mozzarella', 'Chèvre', 'Toppad med spenat', 'Ruccola', 'Rödbetor', 'Valnötter', 'Fikon', 'Honung'], base: 'Surdeg • Mozzarella', dietary: ['Vegetarisk'] },
+          { name: 'Gamberetto', price: 145, ingredients: ['Mozzarella', 'Vitlök', 'Toppad med handskalade räkor', 'Dillcreme', 'Persilja'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Prosciutto', price: 159, ingredients: ['Pesto', 'Mozzarella', 'Toppad med spenat', 'Ruccola', 'Parmaskinka', 'Tomatmix', 'Buffelmozzarella', 'Västerbottensost'], base: 'Surdeg • Pesto & mozzarella', dietary: [] },
+          { name: 'Pollo', price: 159, ingredients: ['Mozzarella', 'Bacon', 'Kycklingfilé', 'Toppad med tomatmix & ruccola'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Mamma Mia', price: 159, ingredients: ['Mozzarella', 'Kalamataoliver', 'Toppad med ruccola', 'Parmaskinka', 'Soltorkade tomater', 'Västerbottensost'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Salsiccia', price: 149, ingredients: ['Mozzarella', 'Rödlök', 'Salsiccia', 'Zucchini', 'Ricottaost', 'Toppad med ruccola'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Frutti Di Mare', price: 155, ingredients: ['Mozzarella', 'Vitlök', 'Pilgrimsmusslor', 'Toppad med ruccola', 'Handskalade räkor', 'Citron'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Calzone', price: 155, ingredients: ['Mozzarella', 'Prosciutto cotto', 'Champinjoner', 'Pepperoni', 'Toppad med ruccola & västerbottensost'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Formaggio', price: 149, ingredients: ['Mozzarella', 'Chèvre', 'Grana padano', 'Fetaost', 'Toppad med ruccola & västerbottensost'], base: 'Surdeg • Fem ostar', dietary: ['Vegetarisk'] },
+          { name: 'Spenato', price: 149, ingredients: ['Mozzarella', 'Vitlök', 'Champinjoner', 'Rödlök', 'Fetaost', 'Toppad med ruccola & spenat'], base: 'Surdeg • Mozzarella', dietary: ['Vegetarisk'] },
+          { name: 'Pizza Alla Diavola', price: 159, ingredients: ['Mozzarella', 'Oxfilé', 'Champinjoner', 'Vitlök', 'Rödlök', 'Fetaost', 'Chili', 'Toppad med ruccola & chilibearnaisesås'], base: 'Surdeg • Mozzarella', dietary: ['Stark'] },
+          { name: 'Kebabpizza', price: 149, ingredients: ['Mozzarella', 'Kebab', 'Rödlök', 'Fefferoni', 'Toppad med ruccola', 'Tomatmix', 'Kebabsås', 'Vitlökssås'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Kycklingpizza', price: 149, ingredients: ['Mozzarella', 'Kyckling', 'Rödlök', 'Fefferoni', 'Toppad med ruccola', 'Tomatmix', 'Kebabsås', 'Vitlökssås'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Roma', price: 199, ingredients: ['Mozzarella', 'Oxfilé', 'Bacon', 'Chilibearnaisesås', 'Toppad med spinata salami & tomatmix'], base: 'Husets special • Surdeg', dietary: [] },
+          { name: 'Gamberone', price: 149, ingredients: ['Mozzarella', 'Tigerräkor', 'Chèvre', 'Chili', 'Vitlök', 'Toppad med ruccola'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Nduja', price: 149, ingredients: ['Mozzarella', 'Nduja (stark salami)', 'Kalamataoliver', 'Salami', 'Toppad med grana padano'], base: 'Surdeg • Mozzarella', dietary: ['Stark'] },
+          { name: 'Verde', price: 149, ingredients: ['Pesto', 'Mozzarella', 'Grönkål', 'Toppad med balsamico', 'Kronärtskocka', 'Grana padano', 'Vitlökschips'], base: 'Vit pizza • Surdeg & pesto', dietary: ['Vegetarisk'] },
+          { name: 'Tutto Cavolo', price: 149, ingredients: ['Grönkål', 'Mozzarella', 'Toppad med parmaskinka', 'Balsamico', 'Vitlökschips', 'Grana padano'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Gorgonzola', price: 199, ingredients: ['Mozzarella', 'Gorgonzola', 'Kalamataoliver', 'Prosciutto cotto', 'Toppad med ruccola', 'Parmaskinka', 'Tomatmix'], base: 'Surdeg • Mozzarella', dietary: [] },
+          { name: 'Pepperoni Pizza', price: 149, ingredients: ['Pepperonikorv', 'Mozzarella', 'Grana padano'], base: 'Surdeg • Mozzarella', dietary: [] }
+        ]
+      },
+      {
+        id: 'veganpizzor',
+        title: 'Veganpizzor',
+        subtitle: '100 % växtbaserade surdegspizzor med tomatsås och veganost.',
+        items: [
+          { name: 'Oumph', price: 149, ingredients: ['Tomatsås', 'Veganost', 'Oumph', 'Rödlök', 'Fefferoni', 'Toppad med tomatmix & spenat'], base: 'Surdeg • Tomatsås & veganost', dietary: ['Vegansk'] },
+          { name: 'Soltorkad', price: 149, ingredients: ['Tomatsås', 'Veganost', 'Fefferoni', 'Oliver', 'Rödlök', 'Toppad med ruccola', 'Spenat', 'Soltorkade tomater'], base: 'Surdeg • Tomatsås & veganost', dietary: ['Vegansk'] }
+        ]
+      },
+      {
+        id: 'pasta',
+        title: 'Pasta',
+        subtitle: 'Krämiga och smakrika pastarätter tillagade på beställning.',
+        items: [
+          { name: 'Carbonara', price: 149, ingredients: ['Prosciutto cotto', 'Bacon', 'Grädde', 'Toppad med mozzarella'], base: 'Krämig pasta', dietary: [] },
+          { name: 'Alfredo', price: 149, ingredients: ['Kycklingfilé', 'Vitlök', 'Toppad med mozzarella'], base: 'Krämig pasta', dietary: [] },
+          { name: 'Oxfilé Pasta', price: 159, ingredients: ['Oxfilé', 'Champinjoner', 'Chili', 'Vitlök', 'Toppad med mozzarella & valnötter'], base: 'Krämig pasta', dietary: [] },
+          { name: 'Scampi Pasta', price: 159, ingredients: ['Scampi', 'Vitlök', 'Chili', 'Toppad med spenat & västerbottensost'], base: 'Pasta med skaldjur', dietary: [] },
+          { name: 'Vegetarisk Pasta', price: 139, ingredients: ['Champinjoner', 'Vitlök', 'Toppad med spenat & västerbottensost'], base: 'Vegetarisk pasta', dietary: ['Vegetarisk'] }
+        ]
+      },
+      {
+        id: 'ovriga-ratter',
+        title: 'Övriga Rätter & Grill',
+        subtitle: 'Nybakade rullar, tallrikar, risrätter och hamburgare.',
+        items: [
+          { name: 'Kebabrulle', price: 139, ingredients: ['Kebab', 'Sallad', 'Tomatmix', 'Rödlök', 'Vitlökssås', 'Kebabsås'], base: 'Nybakat bröd', dietary: [] },
+          { name: 'Kycklingrulle', price: 139, ingredients: ['Kycklingfilé', 'Sallad', 'Tomatmix', 'Rödlök', 'Vitlökssås', 'Kebabsås'], base: 'Nybakat bröd', dietary: [] },
+          { name: 'Kebab med ris', price: 139, ingredients: ['Kebab', 'Ris', 'Ruccola', 'Spenat', 'Tomatmix', 'Rödlök', 'Gurka', 'Fefferoni', 'Kebabsås', 'Vitlökssås'], base: 'Serveras med ris', dietary: [] },
+          { name: 'Kyckling med ris', price: 139, ingredients: ['Kyckling', 'Ris', 'Ruccola', 'Spenat', 'Tomatmix', 'Rödlök', 'Gurka', 'Fefferoni', 'Kebabsås', 'Vitlökssås'], base: 'Serveras med ris', dietary: [] },
+          { name: 'Kebabtallrik', price: 139, ingredients: ['Kebab', 'Tomatmix', 'Ruccola', 'Rödlök', 'Pommes', 'Vitlökssås', 'Kebabsås'], base: 'Serveras med pommes', dietary: [] },
+          { name: 'Kycklingtallrik', price: 139, ingredients: ['Kyckling', 'Tomatmix', 'Ruccola', 'Rödlök', 'Pommes', 'Vitlökssås', 'Kebabsås'], base: 'Serveras med pommes', dietary: [] },
+          { name: 'Hamburgare Meny', price: 149, ingredients: ['Hamburgare', 'Pommes', 'Dryck'], base: 'Komplett meny', dietary: [] }
+        ]
+      },
+      {
+        id: 'barnmeny-dryck',
+        title: 'Barnmeny & Dryck',
+        subtitle: 'Barnpizza samt kyld dryck till maten.',
+        items: [
+          { name: 'Barnpizza', price: 89, ingredients: ['Valfri barnpizza med tomatsås och mozzarella (valfri påläggskombination)'], base: 'Barnstorlek', dietary: [] },
+          { name: 'Läsk (2L)', price: 60, ingredients: ['Välj mellan Coca-Cola, Coca-Cola Zero, Fanta eller Sprite (2 liter)'], base: 'Dryck • 2 liter', dietary: ['Vegansk'] },
+          { name: 'Läsk (33cl)', price: 25, ingredients: ['Välj mellan Coca-Cola, Coca-Cola Zero, Fanta, Sprite eller kolsyrat vatten (33 cl)'], base: 'Dryck • 33 cl', dietary: ['Vegansk'] }
+        ]
+      }
+    ];
+
+    // LocalStorage-nycklar
+    const STORAGE_MENU_KEY = 'nks_menu_v1';
+    const STORAGE_ORDERS_KEY = 'nks_orders_v1';
+    const STORAGE_SETTINGS_KEY = 'nks_settings_v1';
+
+    // Ladda sparad meny & inställningar
+    function loadMenuData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_MENU_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_MENU_CATEGORIES));
+    }
+
+    function saveMenuData() {
+      try {
+        localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(menuCategories));
+      } catch (e) {}
+    }
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return { pin: '1234', externalOrderUrl: '' };
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {}
+    }
+
+    function loadOrders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_ORDERS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringifyorders);
+      } catch (e) {}
+    }
+
+    let menuCategories = loadMenuData();
+    let appSettings = loadSettings();
+    let orders = loadOrders();
+
+    // Tillstånd
+    let activeCategory = 'alla';
+    let searchQuery = '';
+    let allExpanded = false;
+    const openDishes = new Set();
+    const cart = new Map(); // key -> { name, price, qty, categoryTitle }
+    let selectedPaymentMethod = 'Swish';
+    let isAdminUnlocked = false;
+
+    // DOM-element
+    const categoryTabsEl = document.getElementById('category-tabs');
+    const menuContainerEl = document.getElementById('menu-container');
+    const searchInputEl = document.getElementById('menu-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const toggleAllBtn = document.getElementById('toggle-all-btn');
+    const toggleAllLabel = document.getElementById('toggle-all-label');
+    const resultsCountEl = document.getElementById('results-count');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    // Ljudsignal (Web Audio API – inga externa ljudfiler behövs)
+    function playOrderChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    // Uppdatera dagens öppettider
+    function updateTodayHours() {
+      const todayEl = document.getElementById('today-hours-text');
+      if (!todayEl) return;
+      const day = new Date().getDay();
+      const isWeekend = day === 0 || day === 6;
+      todayEl.textContent = isWeekend ? '12:00 – 21:00' : '11:00 – 21:00';
+    }
+
+    // Uppdatera extern beställningslänk om ägaren konfigurerat den
+    function syncExternalOrderLinks() {
+      const url = (appSettings.externalOrderUrl || '').trim();
+      const heroBtn = document.getElementById('external-order-hero-btn');
+      const checkoutBanner = document.getElementById('external-checkout-banner');
+      const checkoutLink = document.getElementById('external-checkout-link');
+
+      if (url) {
+        heroBtn.href = url;
+        heroBtn.classList.remove('hidden');
+        checkoutLink.href = url;
+        checkoutBanner.classList.remove('hidden');
+      } else {
+        heroBtn.classList.add('hidden');
+        checkoutBanner.classList.add('hidden');
+      }
+    }
+
+    // Kategori-flikar
+    function renderCategoryTabs() {
+      const tabs = [
+        { id: 'alla', label: 'Alla' },
+        ...menuCategories.map((cat) => ({ id: cat.id, label: cat.title }))
+      ];
+
+      categoryTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const isActive = activeCategory === tab.id;
+          return `
+            <button type="button"
+                    data-cat="${tab.id}"
+                    class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                      isActive
+                        ? 'bg-chianti text-parchment border border-antiqueGold/60 shadow-xs'
+                        : 'bg-parchment text-walnut hover:text-chianti border border-deepGold/30'
+                    }">
+              ${tab.label}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function getBadgeStyle(tag) {
+      if (tag === 'Vegansk' || tag === 'Vegetarisk') {
+        return 'bg-olive/15 text-olive border-olive/35';
+      }
+      if (tag === 'Stark') {
+        return 'bg-terracotta/15 text-terracottaDark border-terracotta/35';
+      }
+      return 'bg-parchmentDark text-walnut border-deepGold/30';
+    }
+
+    // Varukorgslogik
+    function addToCart(dishKey, name, price, categoryTitle) {
+      if (cart.has(dishKey)) {
+        const entry = cart.get(dishKey);
+        entry.qty += 1;
+      } else {
+        cart.set(dishKey, { name, price: Number(price), qty: 1, categoryTitle });
+      }
+      updateCartUI();
+      renderMenu();
+    }
+
+    function changeCartQty(dishKey, delta) {
+      if (!cart.has(dishKey)) return;
+      const entry = cart.get(dishKey);
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        cart.delete(dishKey);
+      }
+      updateCartUI();
+      renderMenu();
+      renderCartModalItems();
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let total = 0;
+      cart.forEach((item) => {
+        count += item.qty;
+        total += item.price * item.qty;
+      });
+      return { count, total };
+    }
+
+    function updateCartUI() {
+      const { count, total } = getCartTotals();
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('header-cart-total').textContent = `${total} kr`;
+      document.getElementById('floating-cart-badge').textContent = count;
+      document.getElementById('floating-cart-total').textContent = `${total} kr`;
+      document.getElementById('modal-cart-total').textContent = `${total} kr`;
+
+      const floatingBar = document.getElementById('floating-cart-bar');
+      if (count > 0) {
+        floatingBar.classList.remove('hidden');
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+    }
+
+    // Rendera menyn
+    function renderMenu() {
+      const query = searchQuery.trim().toLowerCase();
+      let totalVisibleItems = 0;
+
+      const filteredCategories = menuCategories
+        .filter((cat) => activeCategory === 'alla' || cat.id === activeCategory)
+        .map((cat) => {
+          const matchedItems = cat.items.filter((item) => {
+            if (!query) return true;
+            const inName = item.name.toLowerCase().includes(query);
+            const inIngredients = item.ingredients.some((ing) => ing.toLowerCase().includes(query));
+            const inDietary = (item.dietary || []).some((d) => d.toLowerCase().includes(query));
+            const inBase = (item.base || '').toLowerCase().includes(query);
+            return inName || inIngredients || inDietary || inBase;
+          });
+          totalVisibleItems += matchedItems.length;
+          return { ...cat, items: matchedItems };
+        })
+        .filter((cat) => cat.items.length > 0);
+
+      resultsCountEl.textContent =
+        totalVisibleItems === 1 ? 'Visar 1 rätt' : `Visar ${totalVisibleItems} rätter`;
+
+      if (filteredCategories.length === 0) {
+        menuContainerEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      menuContainerEl.innerHTML = filteredCategories
+        .map((cat) => {
+          const cardsHtml = cat.items
+            .map((item) => {
+              const dishKey = `${cat.id}__${item.name}`;
+              const isOpen = allExpanded || openDishes.has(dishKey);
+              const shortPreview = item.ingredients.join(', ');
+              const inCartQty = cart.has(dishKey) ? cart.get(dishKey).qty : 0;
+
+              const badgesHtml = (item.dietary || [])
+                .map(
+                  (tag) =>
+                    `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getBadgeStyle(
+                      tag
+                    )}">${tag}</span>`
+                )
+                .join('');
+
+              const ingredientPillsHtml = item.ingredients
+                .map(
+                  (ing) =>
+                    `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-parchment border border-deepGold/30 text-xs sm:text-sm text-espresso font-normal">
+                      <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                      ${ing}
+                    </span>`
+                )
+                .join('');
+
+              const actionControlsHtml =
+                inCartQty > 0
+                  ? `<div class="inline-flex items-center gap-1.5 bg-chianti text-parchment rounded-xl px-2 py-1 border border-antiqueGold/60" onclick="event.stopPropagation()">
+                      <button type="button" data-qty-minus="${dishKey}" class="w-6 h-6 rounded-lg bg-bordeaux hover:bg-espresso text-parchment font-bold text-sm flex items-center justify-center">−</button>
+                      <span class="px-1.5 text-xs sm:text-sm font-extrabold">${inCartQty}</span>
+                      <button type="button" data-qty-plus="${dishKey}" class="w-6 h-6 rounded-lg bg-bordeaux hover:bg-espresso text-parchment font-bold text-sm flex items-center justify-center">+</button>
+                    </div>`
+                  : `<button type="button"
+                             data-add-key="${dishKey}"
+                             data-add-name="${item.name.replace(/"/g, '&quot;')}"
+                             data-add-price="${item.price}"
+                             data-add-cat="${cat.title.replace(/"/g, '&quot;')}"
+                             class="add-to-cart-btn px-3 py-1.5 rounded-xl bg-chianti hover:bg-bordeaux text-parchment border border-antiqueGold/50 text-xs font-bold transition-colors shrink-0">
+                      + Lägg till
+                    </button>`;
+
+              return `
+                <article class="dish-card ${
+                  isOpen ? 'is-open' : ''
+                } rounded-2xl bg-parchment border border-deepGold/35 hover:border-chianti/50 transition-all shadow-2xs">
+                  <div class="p-4 sm:p-5 flex items-start justify-between gap-3">
+                    <button type="button"
+                            data-dish-key="${dishKey}"
+                            aria-expanded="${isOpen}"
+                            class="dish-toggle min-w-0 flex-1 text-left focus:outline-none">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-display text-lg sm:text-xl font-bold text-chianti tracking-wide">
+                          ${item.name}
+                        </h4>
+                        ${badgesHtml}
+                      </div>
+                      <p class="text-xs sm:text-sm text-walnut mt-1 line-clamp-1">
+                        ${shortPreview}
+                      </p>
+                    </button>
+
+                    <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+                      <span class="font-display text-base sm:text-lg font-extrabold text-espresso bg-parchmentDark px-3 py-1 rounded-xl border border-deepGold/35">
+                        ${item.price} kr
+                      </span>
+                      ${actionControlsHtml}
+                      <button type="button"
+                              data-dish-key="${dishKey}"
+                              aria-label="Visa ingredienser"
+                              class="dish-toggle hidden sm:flex w-8 h-8 rounded-full bg-parchmentDark/80 border border-deepGold/30 items-center justify-center text-chianti">
+                        <svg class="dish-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Utfällbar ingrediensvy -->
+                  <div class="dish-details">
+                    <div class="dish-details-inner">
+                      <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-deepGold/25 bg-parchmentDark/45 rounded-b-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">
+                            Innehåll & Ingredienser
+                          </span>
+                          <span class="text-xs text-walnut italic">
+                            ${item.base || 'Nya Kärnan Surdeg'} • Pris: <strong class="text-chianti not-italic">${item.price} kr</strong>
+                          </span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                          ${ingredientPillsHtml}
+                        </div>
+                        <div class="flex justify-end">
+                          <button type="button"
+                                  data-add-key="${dishKey}"
+                                  data-add-name="${item.name.replace(/"/g, '&quot;')}"
+                                  data-add-price="${item.price}"
+                                  data-add-cat="${cat.title.replace(/"/g, '&quot;')}"
+                                  class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-antiqueGold hover:bg-deepGold text-espresso text-xs font-bold transition-colors">
+                            + Lägg till i beställning (${item.price} kr)
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="space-y-4">
+              <div class="border-b-2 border-deepGold/35 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+                <div>
+                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-chianti">
+                    ${cat.title}
+                  </h3>
+                  <p class="font-serif italic text-sm sm:text-base text-walnut mt-0.5">${cat.subtitle}</p>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta">
+                  ${cat.items.length} st
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Koppla klick på rätt för att visa/dölja ingredienser
+      document.querySelectorAll('.dish-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.dishKey;
+          const card = btn.closest('.dish-card');
+          const currentlyOpen = card.classList.contains('is-open');
+
+          if (allExpanded) {
+            allExpanded = false;
+            toggleAllLabel.textContent = 'Visa alla ingredienser';
+            document.querySelectorAll('.dish-card').forEach((c) => {
+              const toggle = c.querySelector('.dish-toggle');
+              if (toggle && toggle.dataset.dishKey !== key) {
+                openDishes.add(toggle.dataset.dishKey);
+              }
+            });
+            openDishes.delete(key);
+            card.classList.remove('is-open');
+            return;
+          }
+
+          if (currentlyOpen) {
+            openDishes.delete(key);
+            card.classList.remove('is-open');
+          } else {
+            openDishes.add(key);
+            card.classList.add('is-open');
+          }
+        });
+      });
+
+      // Koppla "+ Lägg till"-knappar
+      document.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(
+            btn.dataset.addKey,
+            btn.dataset.addName,
+            Number(btn.dataset.addPrice),
+            btn.dataset.addCat
+          );
+        });
+      });
+
+      // Koppla +/- knappar på korten
+      document.querySelectorAll('[data-qty-minus]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          changeCartQty(btn.dataset.qtyMinus, -1);
+        });
+      });
+      document.querySelectorAll('[data-qty-plus]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          changeCartQty(btn.dataset.qtyPlus, 1);
+        });
+      });
+    }
+
+    // Varukorgsmodal-funktioner
+    const cartModal = document.getElementById('cart-modal');
+    function openCartModal() {
+      document.getElementById('checkout-step-form').classList.remove('hidden');
+      document.getElementById('checkout-step-receipt').classList.add('hidden');
+      document.getElementById('cart-modal-footer').classList.remove('hidden');
+      document.getElementById('cart-modal-title').textContent = 'Din Beställning';
+      document.getElementById('checkout-error').classList.add('hidden');
+      renderCartModalItems();
+      cartModal.classList.remove('hidden');
+    }
+
+    function renderCartModalItems() {
+      const listEl = document.getElementById('cart-items-list');
+      const footerEl = document.getElementById('cart-modal-footer');
+      if (cart.size === 0) {
+        listEl.innerHTML = `<p class="text-sm text-walnut italic py-4 text-center bg-parchmentDark/50 rounded-xl">Varukorgen är tom. Välj dina favoriter i menyn!</p>`;
+        footerEl.classList.add('hidden');
+        return;
+      }
+      footerEl.classList.remove('hidden');
+      let html = '';
+      cart.forEach((item, key) => {
+        html += `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-parchmentDark/70 border border-deepGold/30">
+            <div class="min-w-0 flex-1">
+              <p class="font-display font-bold text-espresso text-sm sm:text-base truncate">${item.name}</p>
+              <p class="text-xs text-walnut">${item.price} kr / st</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-modal-minus="${key}" class="w-7 h-7 rounded-lg bg-parchment border border-deepGold/40 font-bold text-chianti">−</button>
+              <span class="w-5 text-center font-bold text-sm">${item.qty}</span>
+              <button type="button" data-modal-plus="${key}" class="w-7 h-7 rounded-lg bg-parchment border border-deepGold/40 font-bold text-chianti">+</button>
+              <span class="w-16 text-right font-display font-bold text-chianti text-sm">${item.price * item.qty} kr</span>
+            </div>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+
+      listEl.querySelectorAll('[data-modal-minus]').forEach((b) =>
+        b.addEventListener('click', () => changeCartQty(b.dataset.modalMinus, -1))
+      );
+      listEl.querySelectorAll('[data-modal-plus]').forEach((b) =>
+        b.addEventListener('click', () => changeCartQty(b.dataset.modalPlus, 1))
+      );
+    }
+
+    document.getElementById('header-cart-btn').addEventListener('click', openCartModal);
+    document.getElementById('floating-cart-btn').addEventListener('click', openCartModal);
+    document.getElementById('close-cart-modal').addEventListener('click', () => cartModal.classList.add('hidden'));
+
+    // Betalsätt-val
+    document.querySelectorAll('.pay-method-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPaymentMethod = btn.dataset.pay;
+        document.querySelectorAll('.pay-method-btn').forEach((b) => {
+          const active = b.dataset.pay === selectedPaymentMethod;
+          b.className = active
+            ? 'pay-method-btn px-3 py-2.5 rounded-xl border-2 border-chianti bg-chianti/10 text-chianti font-bold text-xs sm:text-sm'
+            : 'pay-method-btn px-3 py-2.5 rounded-xl border border-deepGold/40 bg-parchmentDark/50 text-walnut font-bold text-xs sm:text-sm';
+        });
+      });
+    });
+
+    // Slutför beställning
+    document.getElementById('place-order-btn').addEventListener('click', () => {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const pickupTime = document.getElementById('pickup-time').value;
+      const notes = document.getElementById('cust-notes').value.trim();
+      const errEl = document.getElementById('checkout-error');
+
+      if (cart.size === 0) return;
+      if (!name || !phone) {
+        errEl.textContent = 'Vänligen fyll i ditt namn och mobilnummer så vi kan kontakta dig vid avhämtning.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const { total } = getCartTotals();
+      const orderId = `#NKS-${Math.floor(100 + Math.random() * 900)}`;
+      const itemsArray = [];
+      cart.forEach((v) => itemsArray.push({ ...v }));
+
+      const newOrder = {
+        id: orderId,
+        createdAt: new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }),
+        customerName: name,
+        customerPhone: phone,
+        pickupTime,
+        notes,
+        paymentMethod: selectedPaymentMethod,
+        total,
+        status: 'Ny beställning',
+        items: itemsArray
+      };
+
+      orders.unshift(newOrder);
+      try {
+        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+      } catch (e) {}
+
+      playOrderChime();
+      updateKitchenBadges();
+
+      // Visa kvittovy
+      document.getElementById('receipt-order-id').textContent = orderId;
+      document.getElementById('receipt-pickup').textContent = pickupTime;
+      document.getElementById('receipt-customer').textContent = `${name} (${phone})`;
+      document.getElementById('receipt-payment').textContent = `${selectedPaymentMethod} • Betald online`;
+      document.getElementById('receipt-total').textContent = `${total} kr`;
+      document.getElementById('receipt-items-summary').innerHTML = itemsArray
+        .map(
+          (i) =>
+            `<div class="flex justify-between text-espresso"><span>${i.qty}x ${i.name}</span><span>${i.qty * i.price} kr</span></div>`
+        )
+        .join('');
+
+      cart.clear();
+      updateCartUI();
+      renderMenu();
+
+      document.getElementById('checkout-step-form').classList.add('hidden');
+      document.getElementById('cart-modal-footer').classList.add('hidden');
+      document.getElementById('checkout-step-receipt').classList.remove('hidden');
+      document.getElementById('cart-modal-title').textContent = 'Kvitto & Orderbekräftelse';
+    });
+
+    document.getElementById('new-order-btn').addEventListener('click', () => {
+      cartModal.classList.add('hidden');
+    });
+
+    // =====================================================================
+    // KÖKSPANEL & 80 MM KVITTOUTSKRIFT
+    // =====================================================================
+    const kitchenModal = document.getElementById('kitchen-modal');
+
+    function updateKitchenBadges() {
+      const activeCount = orders.filter((o) => o.status !== 'Utlämnad').length;
+      const badge = document.getElementById('kitchen-badge-nav');
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function printKitchenReceipt(order) {
+      const printEl = document.getElementById('print-receipt-area');
+      printEl.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>NYA KÄRNAN SURDEG</strong><br/>
+          Törelvägen 1, Östra Ersboda<br/>
+          Tel: 090 - 18 05 34<br/>
+          ----------------------------<br/>
+          <strong>KÖKSKVITTO ${order.id}</strong><br/>
+          Tid: ${order.createdAt}
+        </div>
+        <div style="margin-bottom:6px;">
+          <strong>Kund:</strong> ${order.customerName}<br/>
+          <strong>Tel:</strong> ${order.customerPhone}<br/>
+          <strong>Hämta:</strong> ${order.pickupTime}<br/>
+          ${order.notes ? `<strong>OBS:</strong> ${order.notes}<br/>` : ''}
+        </div>
+        <div style="border-top:1px dashed #000; border-bottom:1px dashed #000; padding:6px 0; margin-bottom:6px;">
+          ${order.items
+            .map((i) => `${i.qty}x ${i.name} — ${i.qty * i.price} kr`)
+            .join('<br/>')}
+        </div>
+        <div style="text-align:right; font-weight:bold;">
+          TOTALT (${order.paymentMethod}): ${order.total} kr
+        </div>
+      `;
+      printEl.classList.remove('hidden');
+      window.print();
+      printEl.classList.add('hidden');
+    }
+
+    function renderKitchenOrders() {
+      const listEl = document.getElementById('kitchen-orders-list');
+      if (orders.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 text-walnut">
+            <p class="font-display text-lg font-bold text-chianti">Inga onlinebeställningar ännu</p>
+            <p class="text-xs mt-1">När en kund lägger en beställning dyker den upp här med en ljudsignal.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = orders
+        .map(
+          (order, idx) => `
+          <div class="p-4 rounded-2xl bg-parchmentDark/80 border border-deepGold/45 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-deepGold/30 pb-2">
+              <div>
+                <span class="font-display text-lg font-extrabold text-chianti">${order.id}</span>
+                <span class="text-xs text-walnut ml-2">kl. ${order.createdAt} • ${order.pickupTime}</span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                order.status === 'Klar för avhämtning'
+                  ? 'bg-olive text-parchment'
+                  : order.status === 'Tillagas'
+                  ? 'bg-antiqueGold text-espresso'
+                  : 'bg-terracotta text-parchment'
+              }">
+                ${order.status}
+              </span>
+            </div>
+
+            <div class="text-xs sm:text-sm text-espresso">
+              <strong>${order.customerName}</strong> • <a href="tel:${order.customerPhone}" class="underline text-chianti">${order.customerPhone}</a>
+              ${order.notes ? `<p class="mt-1 text-terracottaDark font-bold">Önskemål: ${order.notes}</p>` : ''}
+            </div>
+
+            <div class="space-y-1 text-xs sm:text-sm bg-parchment p-3 rounded-xl border border-deepGold/25">
+              ${order.items
+                .map((i) => `<div class="flex justify-between"><span><strong>${i.qty}x</strong> ${i.name}</span><span>${i.qty * i.price} kr</span></div>`)
+                .join('')}
+              <div class="pt-1.5 mt-1.5 border-t border-deepGold/25 flex justify-between font-bold text-chianti">
+                <span>Betald (${order.paymentMethod})</span>
+                <span>${order.total} kr</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-status-idx="${idx}" data-next-status="Tillagas"
+                      class="px-3 py-1.5 rounded-xl bg-antiqueGold text-espresso text-xs font-bold">
+                Markera: Tillagas
+              </button>
+              <button type="button" data-status-idx="${idx}" data-next-status="Klar för avhämtning"
+                      class="px-3 py-1.5 rounded-xl bg-olive text-parchment text-xs font-bold">
+                Klar för avhämtning
+              </button>
+              <button type="button" data-print-idx="${idx}"
+                      class="px-3 py-1.5 rounded-xl bg-chianti text-parchment text-xs font-bold ml-auto">
+                Skriv ut 80mm kvitto
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      listEl.querySelectorAll('[data-status-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.statusIdx);
+          orders[i].status = btn.dataset.nextStatus;
+          try {
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+          } catch (e) {}
+          updateKitchenBadges();
+          renderKitchenOrders();
+        });
+      });
+
+      listEl.querySelectorAll('[data-print-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          printKitchenReceipt(orders[Number(btn.dataset.printIdx)]);
+        });
+      });
+    }
+
+    function openKitchenModal() {
+      renderKitchenOrders();
+      kitchenModal.classList.remove('hidden');
+    }
+
+    document.getElementById('open-kitchen-nav-btn').addEventListener('click', openKitchenModal);
+    document.getElementById('open-kitchen-mobile-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      openKitchenModal();
+    });
+    document.getElementById('footer-kitchen-btn').addEventListener('click', openKitchenModal);
+    document.getElementById('close-kitchen-modal').addEventListener('click', () => kitchenModal.classList.add('hidden'));
+    document.getElementById('test-sound-btn').addEventListener('click', playOrderChime);
+
+    // =====================================================================
+    // MOBILANPASSAD ADMINISTRATORSPANEL
+    // =====================================================================
+    const adminModal = document.getElementById('admin-modal');
+
+    function showAdminToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      if (isAdminUnlocked) {
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+        document.getElementById('admin-external-url').value = appSettings.externalOrderUrl || '';
+        renderAdminDishesList();
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-pin-input').value = '';
+      }
+      adminModal.classList.remove('hidden');
+    }
+
+    document.getElementById('open-admin-nav-btn').addEventListener('click', openAdminModal);
+    document.getElementById('open-admin-mobile-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      openAdminModal();
+    });
+    document.getElementById('footer-admin-btn').addEventListener('click', openAdminModal);
+    document.getElementById('close-admin-modal').addEventListener('click', () => adminModal.classList.add('hidden'));
+
+    document.getElementById('admin-login-submit').addEventListener('click', () => {
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === appSettings.pin) {
+        isAdminUnlocked = true;
+        openAdminModal();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    });
+
+    // Spara inställningar (extern länk + ny PIN)
+    document.getElementById('save-admin-settings-btn').addEventListener('click', () => {
+      const newUrl = document.getElementById('admin-external-url').value.trim();
+      const newPin = document.getElementById('admin-new-pin').value.trim();
+      appSettings.externalOrderUrl = newUrl;
+      if (newPin && newPin.length >= 4) {
+        appSettings.pin = newPin;
+        document.getElementById('admin-new-pin').value = '';
+      }
+      saveSettings();
+      syncExternalOrderLinks();
+      showAdminToast('Inställningarna är sparade!');
+    });
+
+    // Lägg till ny rätt i admin
+    document.getElementById('add-new-dish-btn').addEventListener('click', () => {
+      const catId = document.getElementById('new-dish-cat').value;
+      const name = document.getElementById('new-dish-name').value.trim();
+      const price = Number(document.getElementById('new-dish-price').value);
+      const ingText = document.getElementById('new-dish-ingredients').value.trim();
+
+      if (!name || !price) {
+        showAdminToast('Fyll i både rättens namn och pris.');
+        return;
+      }
+
+      const ingredients = ingText
+        ? ingText.split(',').map((s) => s.trim()).filter(Boolean)
+        : ['Ingredienser enligt kökets val'];
+
+      const cat = menuCategories.find((c) => c.id === catId);
+      if (cat) {
+        cat.items.push({
+          name,
+          price,
+          ingredients,
+          base: cat.title,
+          dietary: []
+        });
+        saveMenuData();
+        renderCategoryTabs();
+        renderMenu();
+        renderAdminDishesList();
+
+        document.getElementById('new-dish-name').value = '';
+        document.getElementById('new-dish-price').value = '';
+        document.getElementById('new-dish-ingredients').value = '';
+        showAdminToast(`"${name}" har lagts till i menyn!`);
+      }
+    });
+
+    // Rendera redigerbar lista i admin
+    function renderAdminDishesList() {
+      const filter = (document.getElementById('admin-dish-filter').value || '').toLowerCase();
+      const container = document.getElementById('admin-dishes-list');
+      let html = '';
+
+      menuCategories.forEach((cat, catIdx) => {
+        cat.items.forEach((item, itemIdx) => {
+          if (filter && !item.name.toLowerCase().includes(filter) && !cat.title.toLowerCase().includes(filter)) {
+            return;
+          }
+          html += `
+            <div class="p-3 rounded-xl bg-parchmentDark/70 border border-deepGold/35 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">${cat.title}</span>
+                <button type="button" data-del-cat="${catIdx}" data-del-item="${itemIdx}"
+                        class="text-xs font-bold text-terracottaDark hover:underline">
+                  Ta bort
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <input type="text" value="${item.name.replace(/"/g, '&quot;')}"
+                       data-edit-name-cat="${catIdx}" data-edit-name-item="${itemIdx}"
+                       class="col-span-2 px-2.5 py-1.5 rounded-lg bg-parchment border border-deepGold/40 text-xs sm:text-sm font-bold text-espresso" />
+                <div class="flex items-center gap-1">
+                  <input type="number" value="${item.price}"
+                         data-edit-price-cat="${catIdx}" data-edit-price-item="${itemIdx}"
+                         class="w-full px-2.5 py-1.5 rounded-lg bg-parchment border border-deepGold/40 text-xs sm:text-sm font-bold text-chianti text-right" />
+                  <span class="text-xs font-bold text-walnut">kr</span>
+                </div>
+              </div>
+              <input type="text" value="${item.ingredients.join(', ').replace(/"/g, '&quot;')}"
+                     data-edit-ing-cat="${catIdx}" data-edit-ing-item="${itemIdx}"
+                     class="w-full px-2.5 py-1.5 rounded-lg bg-parchment border border-deepGold/30 text-xs text-walnut" />
+            </div>
+          `;
+        });
+      });
+
+      container.innerHTML = html;
+
+      // Lyssnare för direktredigering
+      container.querySelectorAll('[data-edit-name-cat]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const c = Number(inp.dataset.editNameCat);
+          const i = Number(inp.dataset.editNameItem);
+          menuCategories[c].items[i].name = inp.value.trim() || menuCategories[c].items[i].name;
+          saveMenuData();
+          renderMenu();
+          showAdminToast('Namn uppdaterat!');
+        });
+      });
+
+      container.querySelectorAll('[data-edit-price-cat]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const c = Number(inp.dataset.editPriceCat);
+          const i = Number(inp.dataset.editPriceItem);
+          menuCategories[c].items[i].price = Number(inp.value) || menuCategories[c].items[i].price;
+          saveMenuData();
+          renderMenu();
+          showAdminToast('Pris uppdaterat!');
+        });
+      });
+
+      container.querySelectorAll('[data-edit-ing-cat]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const c = Number(inp.dataset.editIngCat);
+          const i = Number(inp.dataset.editIngItem);
+          menuCategories[c].items[i].ingredients = inp.value
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          saveMenuData();
+          renderMenu();
+          showAdminToast('Ingredienser uppdaterade!');
+        });
+      });
+
+      container.querySelectorAll('[data-del-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = Number(btn.dataset.delCat);
+          const i = Number(btn.dataset.delItem);
+          const removed = menuCategories[c].items.splice(i, 1);
+          saveMenuData();
+          renderCategoryTabs();
+          renderMenu();
+          renderAdminDishesList();
+          if (removed[0]) showAdminToast(`"${removed[0].name}" togs bort.`);
+        });
+      });
+    }
+
+    document.getElementById('admin-dish-filter').addEventListener('input', renderAdminDishesList);
+
+    document.getElementById('reset-default-menu-btn').addEventListener('click', () => {
+      menuCategories = JSON.parse(JSON.stringify(DEFAULT_MENU_CATEGORIES));
+      saveMenuData();
+      renderCategoryTabs();
+      renderMenu();
+      renderAdminDishesList();
+      showAdminToast('Originalmenyn är återställd!');
+    });
+
+    // Exportera fristående index.html med uppdaterad meny inbakad
+    document.getElementById('export-html-btn').addEventListener('click', () => {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const updatedHtml = fullHtml.replace(
+        /const DEFAULT_MENU_CATEGORIES = \[[\s\S]*?\n    \];/,
+        `const DEFAULT_MENU_CATEGORIES = ${JSON.stringify(menuCategories, null, 6)};`
+      );
+      const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminToast('Uppdaterad index.html har laddats ner!');
+    });
+
+    // Sök & filterhändelser
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderMenu();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderMenu();
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      if (!allExpanded) {
+        openDishes.clear();
+        toggleAllLabel.textContent = 'Visa alla ingredienser';
+      } else {
+        toggleAllLabel.textContent = 'Dölj alla ingredienser';
+      }
+      renderMenu();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'alla';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Mobilmeny
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initiering
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    updateTodayHours();
+    syncExternalOrderLinks();
+    updateCartUI();
+    updateKitchenBadges();
+    renderCategoryTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
